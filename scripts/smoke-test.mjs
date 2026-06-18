@@ -48,7 +48,7 @@ context.globalThis = context;
 const code = fs.readFileSync(new URL("../src/main.js", import.meta.url), "utf8");
 vm.runInNewContext(code, context, { filename: "src/main.js" });
 
-["home", "habits", "walk", "training", "nutrition", "health", "focus", "recovery", "history", "settings"].forEach((route) => {
+["home", "habits", "walk", "training", "nutrition", "health", "base", "focus", "recovery", "map", "boss", "profile", "history", "settings"].forEach((route) => {
   context.nav(route);
   if (!appNode.innerHTML.includes("<main")) throw new Error(`render failed: ${route}`);
 });
@@ -67,5 +67,11 @@ if (!JSON.parse(store.get("stepHistory"))[context.today()].steps) throw new Erro
 context.nav("settings");
 const exportedKeys = JSON.parse(store.get("userData"));
 if (!exportedKeys.settings || exportedKeys.level < 1) throw new Error("userData invalid");
+
+context.completeReferencePlan();
+if (!JSON.parse(store.get("nutritionHistory"))[context.today()].meals.breakfast.healthy) throw new Error("reference plan failed");
+
+context.toggleBaseTask("pushup");
+if (!JSON.parse(store.get("baseModeHistory"))[context.today()].pushup.completed) throw new Error("base mode failed");
 
 console.log("smoke ok");
