@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "dev": "python3 -m http.server 5173 --bind 127.0.0.1",
+    "test": "node scripts/smoke-test.mjs",
+    "build": "mkdir -p dist && cp -R index.html manifest.webmanifest service-worker.js icons src dist/",
+    "preview": "python3 -m http.server 4173 --bind 127.0.0.1"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
